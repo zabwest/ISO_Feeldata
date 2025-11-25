@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Historial - Lulu IA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="pantalla-historial">
+  <header>
+    <div class="logo">Lulu IA</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="historial.html">Historial</a></li>
+        <li><a href="config.html">Configuración</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="historial-container">
+      <div class="emotion-summary">
+        <canvas id="emotionChart"></canvas>
+      </div>
+      <ul class="historial-list" id="historialList"></ul>
+    </section>
+  </main>
+
+  <script>
+    const emocionesContador = {
+      Triste: 0,
+      Alegre: 0,
+      Enojado: 0,
+      Neutral: 0
+    };
+
+    const historialList = document.getElementById("historialList");
+    const ctx = document.getElementById("emotionChart").getContext("2d");
+
+    const emotionChart = new Chart(ctx, {
+      type: "pie",
+      data: {
+        labels: Object.keys(emocionesContador),
+        datasets: [{
+          data: Object.values(emocionesContador),
+          backgroundColor: ['#74b9ff', '#ffeaa7', '#ff7675', '#E3DDDD'],
+          borderColor: '#fff',
+          borderWidth: 2
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: { position: "bottom" },
+          title: { display: true, text: "Distribución de emociones detectadas" }
+        }
+      }
+    });
+
+    // Función para simular carga desde el backend
+    async function cargarHistorialDesdeBackend() {
+      try {
+        const respuesta = await fetch("https://tu-backend.com/api/historial");
+        const datos = await respuesta.json(); // debe devolver un array de { texto, fecha, emocion }
+
+        datos.forEach(item => {
+          // Actualizar gráfico
+          emocionesContador[item.emocion] = (emocionesContador[item.emocion] || 0) + 1;
+          emotionChart.data.datasets[0].data = Object.values(emocionesContador);
+          emotionChart.update();
+
+          // Mostrar mensaje en lista
+          const li = document.createElement("li");
+          li.className = "historial-item";
+          li.innerHTML = `
+            <span class="fecha">${item.fecha}</span>
+            <p class="mensaje">${item.texto}</p>
+            <span class="emoción ${item.emocion.toLowerCase()}">${item.emocion}</span>
+          `;
+          historialList.appendChild(li);
+        });
+      } catch (error) {
+        console.error("Error al cargar historial:", error);
+      }
+    }
+
+    // Cargar al iniciar
+    cargarHistorialDesdeBackend();
+
+    // Accesibilidad persistente
+    if (localStorage.getItem("modoOscuro") === "true") {
+      document.body.classList.add("modo-oscuro");
+    }
+
+    if (localStorage.getItem("modoLectura") === "true") {
+      document.body.classList.add("modo-lectura");
+    }
+
+    const zoom = localStorage.getItem("zoom");
+    if (zoom) {
+      document.body.style.zoom = zoom + "%";
+    }
+
+    const texto = localStorage.getItem("texto");
+    if (texto) {
+      document.body.style.fontSize = texto + "px";
+    }
+  </script>
+</body>
+</html>

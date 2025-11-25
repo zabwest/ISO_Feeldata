@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inicio - Lulu IA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="inicio">
+  <header>
+    <div class="logo">Lulu IA</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="chat.html">Chat</a></li>
+        <li><a href="historial.html">Historial</a></li>
+        <li><a href="config.html">Configuración</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+<section class="inicio-container">
+  <h1>Bienvenido a Lulu IA</h1>
+  <p>Explora tus emociones con la ayuda de la inteligencia artificial.</p>
+</section>
+  </main>
+
+  <script>
+  if (localStorage.getItem('modoOscuro') === 'true') {
+    document.body.classList.add('modo-oscuro');
+  }
+
+  if (localStorage.getItem('modoLectura') === 'true') {
+    document.body.classList.add('modo-lectura');
+  }
+
+  const zoom = localStorage.getItem('zoom');
+  if (zoom) {
+    document.body.style.zoom = zoom + '%';
+  }
+
+  const texto = localStorage.getItem('texto');
+  if (texto) {
+    document.body.style.fontSize = texto + 'px';
+  }
+  </script>
+
+<!-- Botón flotante para abrir ayuda -->
+<button id="btn-ayuda" class="btn-ayuda">❔ Ayuda</button>
+
+<!-- Panel desplegable -->
+<div id="panel-ayuda" class="panel-ayuda oculto">
+  <h2>Centro de Ayuda</h2>
+  <p>¿Necesitas orientación?</p>
+  <ul>
+    <li>💬 Usa el módulo Chat para interactuar.</li>
+    <li>🕒 Consulta el Historial para ver tus conversaciones.</li>
+    <li>⚙️ Ajusta accesibilidad en Configuración.</li>
+  </ul>
+  <button id="cerrar-ayuda">Cerrar</button>
+</div>
+
+<script>
+  const btnAyuda = document.getElementById('btn-ayuda');
+  const panelAyuda = document.getElementById('panel-ayuda');
+  const cerrarAyuda = document.getElementById('cerrar-ayuda');
+
+  btnAyuda.addEventListener('click', () => {
+    panelAyuda.classList.toggle('oculto');
+  });
+
+  cerrarAyuda.addEventListener('click', () => {
+    panelAyuda.classList.add('oculto');
+  });
+</script>
+
+</body>
+</html>

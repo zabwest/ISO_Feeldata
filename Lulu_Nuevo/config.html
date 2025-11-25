@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configuración de Accesibilidad</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="pantalla-config">
+
+<header>
+  <div class="logo">Lulu IA</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="chat.html">Chat</a></li>
+      <li><a href="historial.html">Historial</a></li>
+      <li><a href="config.html">Configuración</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="configuracion-contenedor">
+    <h2>Configuración de Accesibilidad</h2>
+
+    <!-- Tarjeta 1: Modo Oscuro -->
+    <section class="config-tarjeta">
+      <div class="config-info">
+        <span class="config-icon">🌙</span>
+        <div>
+          <h3>Modo Oscuro</h3>
+          <p>Reduce el brillo de la pantalla para descansar la vista.</p>
+        </div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="modoOscuroToggle" />
+        <span class="slider round"></span>
+      </label>
+    </section>
+
+    <!-- Tarjeta 2: Modo Lectura -->
+    <section class="config-tarjeta">
+      <div class="config-info">
+        <span class="config-icon">📖</span>
+        <div>
+          <h3>Modo Lectura</h3>
+          <p>Mejora la legibilidad con tipografía y contraste óptimos.</p>
+        </div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="modoLecturaToggle" />
+        <span class="slider round"></span>
+      </label>
+    </section>
+
+    <!-- Tarjeta 3: Tamaño de Texto -->
+    <section class="config-tarjeta">
+      <div class="config-info">
+        <span class="config-icon">🔠</span>
+        <div>
+          <h3>Tamaño de Texto</h3>
+          <p>Elige el tamaño del texto según tu preferencia visual.</p>
+        </div>
+      </div>
+      <select id="tamanoTextoSelect">
+        <option value="normal">Normal</option>
+        <option value="grande">Grande</option>
+        <option value="extra">Extra Grande</option>
+      </select>
+    </section>
+  </div>
+</main>
+
+<script>
+  function guardarPreferencia(clave, valor) {
+    localStorage.setItem(clave, valor);
+  }
+
+  function aplicarPreferencias() {
+    if (localStorage.getItem('modoOscuro') === 'true') {
+      document.body.classList.add('modo-oscuro');
+      document.getElementById('modoOscuroToggle').checked = true;
+    }
+
+    if (localStorage.getItem('modoLectura') === 'true') {
+      document.body.classList.add('modo-lectura');
+      document.getElementById('modoLecturaToggle').checked = true;
+    }
+
+    const zoom = localStorage.getItem('zoom');
+    if (zoom) {
+      document.body.style.zoom = zoom + '%';
+    }
+
+    const texto = localStorage.getItem('texto');
+    if (texto) {
+      document.body.style.fontSize = texto + 'px';
+    }
+  }
+
+  document.getElementById('modoOscuroToggle').addEventListener('change', function () {
+    document.body.classList.toggle('modo-oscuro', this.checked);
+    guardarPreferencia('modoOscuro', this.checked);
+  });
+
+  document.getElementById('modoLecturaToggle').addEventListener('change', function () {
+    document.body.classList.toggle('modo-lectura', this.checked);
+    guardarPreferencia('modoLectura', this.checked);
+  });
+
+  document.getElementById('tamanoTextoSelect').addEventListener('change', function () {
+    let size;
+    switch(this.value) {
+      case 'grande': size = 18; break;
+      case 'extra': size = 22; break;
+      default: size = 16;
+    }
+    document.body.style.fontSize = size + 'px';
+    guardarPreferencia('texto', size);
+  });
+
+  aplicarPreferencias();
+</script>
+
+</body>
+</html>
